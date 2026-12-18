@@ -1,0 +1,59 @@
+# ============================================================================
+#  NetherReactor -- Paper 1.20.1 port of "The Nether Reactor"
+#  original datapack + resource pack by DVdo
+#
+#  Every option below mirrors one specific place in the original datapack;
+#  the file that implements it is named in the comment so the behaviour can
+#  always be traced back.
+# ============================================================================
+
+# Where the "Active!" / "Not the correct pattern!" notices are shown.
+# nether_reactor:message / storage nether_reactor:warn loc
+# One of: actionbar, title, chat
+message-location: actionbar
+
+# nether_reactor:player/place_trace -> playsound minecraft:block.stone.place
+place-sound: true
+
+# Reach of the placement ray trace in blocks. The original walks 500 steps of
+# 0.01 blocks from the eyes, i.e. exactly 5.0 blocks.
+place-distance: 5.0
+
+spire:
+  # nether_reactor:spire -- build the nether spire when a reactor starts.
+  enabled: true
+  # nether_reactor:decay_spire -- the original rolls "random value 0..3" once
+  # per listed position and clears the block on a 0, i.e. a 0.25 chance.
+  decay-chance: 0.25
+
+reaction:
+  # nether_reactor:core/spawn_items
+  spawn-items: true
+  # nether_reactor:core/spawn_mobs
+  spawn-mobs: true
+
+infinite-night:
+  # nether_reactor:infinite_night. While an overworld reactor runs, the day is
+  # fast-forwarded by 100 ticks every tick until daytime lands inside
+  # 18000..18149, at which point doDaylightCycle is switched off - and it is
+  # only ever switched back by nether_reactor:remove_infinite_night. That
+  # frozen-midnight state is a deliberate reproduction of an early Minecraft PE
+  # bug, so it is kept exactly as the original implements it. Destroying a
+  # running reactor therefore leaves the night frozen until a reactor elsewhere
+  # finishes its cycle, just like the datapack does.
+  enabled: true
+
+recipe:
+  # nether_reactor:core -- "idi / idi / idi" (3 diamonds, 6 iron ingots).
+  enabled: true
+  # nether_reactor:learn_core -- grant the recipe once a player owns a diamond.
+  unlock-on-diamond: true
+
+persistence:
+  # Re-attach to custom blocks that are already in the world on startup and on
+  # chunk load. The original relies on the item_display entities surviving in
+  # the world; the plugin stores the same state in their persistent data.
+  restore-on-load: true
+
+# Debug output in the console.
+debug: false

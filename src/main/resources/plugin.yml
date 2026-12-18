@@ -1,0 +1,26 @@
+name: NetherReactor
+version: '${project.version}'
+main: com.minecwork.netherreactor.NetherReactorPlugin
+api-version: '1.20'
+description: Ports the early-MCPE Nether Reactor to Paper 1.20.1 (datapack + resource pack by DVdo).
+authors: [DVdo, minecwork]
+website: https://modrinth.com/
+folia-supported: false
+
+commands:
+  netherreactor:
+    description: Manage the Nether Reactor blocks and reload the plugin.
+    usage: |
+      /netherreactor give <player> <core|glowing_obsidian> [amount]
+      /netherreactor list
+      /netherreactor stop
+      /netherreactor pack
+      /netherreactor reload
+    aliases: [nr, nreactor]
+    permission: netherreactor.command
+    permission-message: You do not have permission to use the Nether Reactor.
+
+permissions:
+  netherreactor.command:
+    description: Access to every /netherreactor subcommand.
+    default: op

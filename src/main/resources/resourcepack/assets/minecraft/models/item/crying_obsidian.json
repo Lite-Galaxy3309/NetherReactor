@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:block/crying_obsidian",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "nether_reactor:block/nether_reactor_core"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "nether_reactor:block/nether_reactor_core_active"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "nether_reactor:block/nether_reactor_core_dead"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "nether_reactor:block/glowing_obsidian"
+    }
+  ]
+}
